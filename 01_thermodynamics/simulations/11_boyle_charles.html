@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>보일·샤를의 법칙 | 개인 물리학 학습 시스템</title>
+<style>
+:root{color-scheme:light;--bg:#f1f5f8;--panel:#fff;--ink:#152637;--muted:#607487;--line:#dbe5ed;--blue:#1769a7;--hot:#d36a38;--navy:#12364e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Malgun Gothic",sans-serif}main{max-width:1060px;margin:auto;padding:28px 18px 48px}header{padding:6px 0 22px}header small{color:var(--blue);font-weight:700}h1{font-size:clamp(28px,5vw,42px);margin:5px 0 6px;letter-spacing:-.06em}h2{font-size:20px;margin:0 0 12px;letter-spacing:-.04em}p{margin:6px 0;color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 20px #12364e09}.tabs{display:flex;gap:6px;background:#eaf0f5;padding:5px;border-radius:13px;margin-bottom:18px}button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:#fff;color:var(--ink);font-weight:650}button:focus-visible,input:focus-visible{outline:3px solid #6ab7ed;outline-offset:3px}.tabs button{flex:1;border:0;background:transparent;padding:10px 4px;font-size:14px}.tabs button[aria-selected=true]{background:var(--navy);color:#fff}.layout{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 18px}.metric{border:1px solid var(--line);background:#f7fafc;border-radius:12px;padding:10px 7px;text-align:center}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:clamp(21px,3.5vw,29px);font-variant-numeric:tabular-nums;line-height:1.4}.metric.fixed{border-color:#a7c9e0;background:#edf6fc}.metric.fixed span:first-child{color:var(--blue);font-weight:700}canvas{display:block;width:100%;height:auto;border-radius:12px}.canvasWrap{background:#f7fafc;border:1px solid var(--line);border-radius:12px;padding:4px}.controls{margin-top:16px}.controlLabel{display:flex;justify-content:space-between;font-weight:700;gap:10px}input[type=range]{width:100%;accent-color:var(--blue);margin:10px 0;cursor:pointer}.ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}.actions{display:flex;gap:8px;margin-top:16px}.actions button{flex:1}.equation{padding:14px;background:var(--navy);color:white;border-radius:12px;font-size:clamp(20px,4vw,28px);font-weight:600;text-align:center;letter-spacing:.01em;margin:14px 0}.note{padding:12px 14px;border-left:3px solid var(--blue);background:#edf5fb;border-radius:0 8px 8px 0;font-size:14px;margin-top:12px}.note p{color:var(--ink)}.bottom{margin-top:16px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;min-width:390px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line)}th{background:#f1f5f8;color:var(--navy)}tr:last-child td{border:0}footer{font-size:13px;color:var(--muted);margin:16px 4px} @media(max-width:730px){main{padding:18px 10px 32px}.layout{grid-template-columns:1fr}.panel{padding:14px}.tabs button{font-size:12px}}
+</style>
+</head>
+<body><main>
+<header><small>01 열역학 · 기체의 상태 변화</small><h1>보일·샤를의 법칙</h1><p>같은 양의 기체에서 무엇을 고정하고, 무엇이 변하는지 직접 확인해 보자.</p></header>
+<div class="tabs" role="tablist" aria-label="열역학 과정">
+<button role="tab" data-mode="boyle" aria-selected="true">보일 · 정온</button>
+<button role="tab" data-mode="charles" aria-selected="false">샤를 · 정압</button>
+<button role="tab" data-mode="pressure" aria-selected="false">정적 · 압력 변화</button>
+</div><div class="layout">
+<section class="panel"><h2 id="simTitle">정온 압축·팽창</h2>
+<div class="canvasWrap"><canvas id="chamber" width="640" height="410" aria-label="피스톤 속 기체 분자의 운동 모형">기체 분자 모형</canvas></div>
+<div class="metrics" aria-live="polite">
+<div class="metric" id="mp"><span>절대압력</span><strong id="P">101.3</strong><span>kPa</span></div>
+<div class="metric" id="mv"><span>체적</span><strong id="V">1.00</strong><span>m³</span></div>
+<div class="metric" id="mt"><span>절대온도</span><strong id="T">300</strong><span id="celsius">K · 26.9°C</span></div>
+</div>
+<div class="controls"><div class="controlLabel"><label for="control" id="controlLabel">체적 조절</label><span id="controlValue">1.00 m³</span></div>
+<input id="control" type="range" min=".5" max="2" step=".05" value="1"><div class="ends"><span id="minLabel">0.50 m³</span><span id="maxLabel">2.00 m³</span></div></div>
+<div class="actions"><button id="reset">초기화</button><button id="pause" aria-pressed="false">애니메이션 정지</button></div>
+</section>
+<section class="panel"><h2 id="law">보일의 법칙</h2><p id="summary">온도가 일정하면 압력과 체적은 반비례한다.</p><div class="equation" id="formula">P₁V₁ = P₂V₂</div>
+<canvas id="graph" width="640" height="370" aria-label="압력과 체적의 관계 그래프">기체 상태 관계 그래프</canvas>
+<div class="note"><strong id="relationship">체적 ↓ → 압력 ↑</strong><p id="reason">분자의 평균 운동에너지는 유지되지만 같은 수의 분자가 좁은 공간에서 벽면과 더 자주 충돌한다.</p></div>
+<div class="note"><strong>현재 상태 검산</strong><p id="check">PV/T = 0.33775 kJ/K</p><p>기체량이 일정하면 PV/T도 일정하다.</p></div>
+</section></div>
+<section class="panel bottom"><h2>세 가지 과정 정리</h2><div class="scroll"><table>
+<thead><tr><th>과정</th><th>고정 변수</th><th>변수 관계</th><th>관계식</th></tr></thead><tbody>
+<tr><td>정온 · 보일</td><td>온도 T</td><td>압력 ∝ 1/체적</td><td>PV = 일정</td></tr>
+<tr><td>정압 · 샤를</td><td>압력 P</td><td>체적 ∝ 온도</td><td>V/T = 일정</td></tr>
+<tr><td>정적</td><td>체적 V</td><td>압력 ∝ 온도</td><td>P/T = 일정</td></tr>
+</tbody></table></div><div class="equation">P₁V₁/T₁ = P₂V₂/T₂</div><p>예: 300K, 101.325kPa, 1m³의 기체를 정압으로 600K까지 가열하면 체적은 2m³가 된다. 정적 가열이라면 압력은 202.65kPa가 된다.</p></section>
+<footer>일정량의 이상기체를 가정한 학습용 모형. 분자의 위치와 속도는 개념 설명용 2차원 시각화이며 실제 분자 크기·충돌 속도와 일치하지 않습니다. 정온과정은 열교환으로 온도를 유지한다고 가정합니다. 온도와 압력은 절대값을 사용합니다.</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), P0=101.325,T0=300,V0=1;
+const modes={
+boyle:{title:"정온 압축·팽창",law:"보일의 법칙",summary:"온도가 일정하면 압력과 체적은 반비례한다.",formula:"P₁V₁ = P₂V₂",relation:"체적 ↓ → 압력 ↑",reason:"분자의 평균 운동에너지는 유지되지만 같은 수의 분자가 좁은 공간에서 벽면과 더 자주 충돌한다.",fixed:"mt",label:"체적 조절",min:.5,max:2,step:.05,initial:1,unit:"m³",x:"체적 (m³)",y:"압력 (kPa)"},
+charles:{title:"정압 가열·냉각",law:"샤를의 법칙",summary:"압력이 일정하면 체적과 절대온도는 정비례한다.",formula:"V₁/T₁ = V₂/T₂",relation:"온도 ↑ → 체적 ↑",reason:"분자의 평균 운동에너지가 증가하면서 피스톤이 이동한다. 기체가 팽창하여 압력이 일정하게 유지된다.",fixed:"mp",label:"절대온도 조절",min:150,max:600,step:5,initial:300,unit:"K",x:"절대온도 (K)",y:"체적 (m³)"},
+pressure:{title:"정적 가열·냉각",law:"압력과 절대온도의 관계",summary:"체적이 일정하면 압력과 절대온도는 정비례한다.",formula:"P₁/T₁ = P₂/T₂",relation:"온도 ↑ → 압력 ↑",reason:"고정된 공간에서 분자가 더 빠르게 움직여 벽면에 전달하는 단위 면적당 평균 힘이 증가한다.",fixed:"mv",label:"절대온도 조절",min:150,max:600,step:5,initial:300,unit:"K",x:"절대온도 (K)",y:"압력 (kPa)"}
+};
+function state(mode,x){return mode==="boyle"?{p:P0/x,v:x,t:T0}:mode==="charles"?{p:P0,v:x/T0,t:x}:{p:P0*x/T0,v:V0,t:x};}
+let mode="boyle",current=state(mode,1),paused=matchMedia("(prefers-reduced-motion: reduce)").matches,visualV=current.v,last=0;
+const chamber=$("chamber").getContext("2d"),g=$("graph").getContext("2d");
+const R=5, left=155,right=485,bottom=352;const particles=Array.from({length:42},(_,i)=>{const a=Math.random()*Math.PI*2;return {x:left+R+Math.random()*(right-left-2*R),y:bottom-130+R+Math.random()*(130-2*R),vx:Math.cos(a)*90,vy:Math.sin(a)*90};});
+function setMode(m){mode=m;const d=modes[m];for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-selected",String(b.dataset.mode===m));for(const [id,key] of [["simTitle","title"],["law","law"],["summary","summary"],["formula","formula"],["relationship","relation"],["reason","reason"],["controlLabel","label"]])$(id).textContent=d[key];for(const id of ["mp","mv","mt"])$(id).classList.toggle("fixed",id===d.fixed);const slider=$("control");slider.min=d.min;slider.max=d.max;slider.step=d.step;slider.value=d.initial;$("minLabel").textContent=d.min+" "+d.unit;$("maxLabel").textContent=d.max+" "+d.unit;update();}
+function update(){const x=Number($("control").value);current=state(mode,x);$("P").textContent=current.p.toFixed(1);$("V").textContent=current.v.toFixed(2);$("T").textContent=current.t.toFixed(0);$("celsius").textContent="K · "+(current.t-273.15).toFixed(1)+"°C";$("controlValue").textContent=(mode==="boyle"?x.toFixed(2):x.toFixed(0))+" "+modes[mode].unit;$("check").textContent="PV/T = "+(current.p*current.v/current.t).toFixed(5)+" kJ/K";drawGraph();if(paused){visualV=current.v;drawChamber(0);}}
+function drawChamber(dt){const c=chamber;c.clearRect(0,0,640,410);visualV+= (current.v-visualV)*Math.min(1,dt*10);const top=bottom-132*visualV;const heat=(current.t-150)/450;const color="rgb("+Math.round(42+heat*170)+","+Math.round(137-heat*32)+","+Math.round(211-heat*147)+")";c.fillStyle="#e6f0f8";c.fillRect(left,top,right-left,bottom-top);c.strokeStyle="#233747";c.lineWidth=4;c.beginPath();c.moveTo(left,45);c.lineTo(left,bottom);c.lineTo(right,bottom);c.lineTo(right,45);c.stroke();c.fillStyle="#7f8d98";c.fillRect(left+1,top-10,right-left-2,10);c.fillRect(313,15,14,Math.max(0,top-25));const speed=Math.sqrt(current.t/T0);for(const p of particles){p.x+=p.vx*dt*speed;p.y+=p.vy*dt*speed;if(p.x<left+R){p.x=left+R;p.vx=Math.abs(p.vx);}if(p.x>right-R){p.x=right-R;p.vx=-Math.abs(p.vx);}if(p.y<top+R){p.y=top+R;p.vy=Math.abs(p.vy);}if(p.y>bottom-R){p.y=bottom-R;p.vy=-Math.abs(p.vy);}c.fillStyle=color;c.beginPath();c.arc(p.x,p.y,R,0,Math.PI*2);c.fill();}c.fillStyle="#394d5d";c.font="20px system-ui";c.textAlign="center";c.fillText("동일한 분자 수 · "+(mode==="boyle"?"온도 고정":mode==="charles"?"압력 고정":"체적 고정"),320,390);}
+function drawGraph(){const d=modes[mode],xMax=mode==="boyle"?2.2:650,yMax=mode==="charles"?2.2:225;const l=77,r=612,top=27,b=305,X=x=>l+x/xMax*(r-l),Y=y=>b-y/yMax*(b-top),f=x=>mode==="boyle"?P0/x:mode==="charles"?x/T0:P0*x/T0;g.clearRect(0,0,640,370);g.lineWidth=1;g.fillStyle="#52687a";g.font="16px system-ui";for(let i=0;i<=4;i++){const x=xMax*i/4,y=yMax*i/4;g.strokeStyle="#dce6ed";g.beginPath();g.moveTo(X(x),top);g.lineTo(X(x),b);g.moveTo(l,Y(y));g.lineTo(r,Y(y));g.stroke();g.textAlign="center";g.fillText(mode==="boyle"?x.toFixed(2):x.toFixed(0),X(x),b+23);g.textAlign="right";g.fillText(mode==="charles"?y.toFixed(2):y.toFixed(0),l-8,Y(y)+5);}g.strokeStyle="#475e70";g.lineWidth=2;g.beginPath();g.moveTo(l,top);g.lineTo(l,b);g.lineTo(r,b);g.stroke();g.fillStyle="#475e70";g.textAlign="left";g.fillText(d.y,l,18);g.textAlign="center";g.fillText(d.x,(l+r)/2,355);g.strokeStyle="#1769a7";g.lineWidth=3;g.beginPath();for(let i=0;i<=150;i++){const x=d.min+(d.max-d.min)*i/150;const y=f(x);if(i===0)g.moveTo(X(x),Y(y));else g.lineTo(X(x),Y(y));}g.stroke();const x=Number($("control").value),y=f(x);g.strokeStyle="#d36a38";g.setLineDash([5,4]);g.beginPath();g.moveTo(X(x),b);g.lineTo(X(x),Y(y));g.lineTo(l,Y(y));g.stroke();g.setLineDash([]);g.fillStyle="#d36a38";g.beginPath();g.arc(X(x),Y(y),7,0,Math.PI*2);g.fill();}
+function frame(now){const dt=last?Math.min((now-last)/1000,.04):0;last=now;if(!paused)drawChamber(dt);requestAnimationFrame(frame);}
+document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>setMode(b.dataset.mode)));$("control").addEventListener("input",update);$("reset").addEventListener("click",()=>setMode(mode));function pauseLabel(){$("pause").textContent=paused?"애니메이션 재생":"애니메이션 정지";$("pause").setAttribute("aria-pressed",String(paused));}$("pause").addEventListener("click",()=>{paused=!paused;pauseLabel();});setMode("boyle");pauseLabel();drawChamber(0);requestAnimationFrame(frame);
+</script></body></html>
