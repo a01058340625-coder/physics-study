@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>카발리에리의 원리 — 동전 쌓기</title>
+<style>
+:root{color-scheme:light;--ink:#182738;--muted:#637286;--line:#dce4ed;--gold:#b48a3c;--blue:#367eb8}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;line-height:1.6}
+main{max-width:900px;margin:auto;padding:24px 14px 48px}h1{font-size:clamp(25px,4vw,35px);line-height:1.25;margin:0 0 8px}h2{font-size:19px;line-height:1.4;margin:0 0 12px}p{margin:8px 0}header{margin-bottom:18px}.muted{color:var(--muted)}section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(13px,3vw,24px);margin:14px 0}label{font-weight:700}.control{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}output{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--gold);height:28px;cursor:pointer;margin:8px 0}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}button{padding:8px 12px;border:1px solid #bacbd9;border-radius:8px;background:#f6f9fc;color:var(--ink);font:inherit;cursor:pointer}button.primary{background:#8b621c;color:#fff;border-color:#8b621c}button:focus-visible,input:focus-visible{outline:3px solid #80b2e3;outline-offset:3px}svg{width:100%;height:auto;display:block}.legend{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;font-size:clamp(13px,3vw,19px);font-weight:700}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.metric{background:#f4f7fa;border-radius:9px;padding:12px 8px;text-align:center}.metric small{display:block;color:var(--muted);font-size:13px}.metric strong{display:block;font-size:clamp(18px,4vw,25px);font-variant-numeric:tabular-nums}.eq{padding:12px;background:#f4f8fc;text-align:center;font-size:clamp(16px,3vw,22px);font-weight:700;border-radius:9px;font-variant-numeric:tabular-nums}.note{border-left:4px solid #b48a3c;padding-left:12px}.small{font-size:12px}.bars{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bar{height:15px;border-radius:4px;background:#d5a951}
+</style></head>
+<body><main><header><h1>카발리에리의 원리</h1><p class="muted">같은 높이에서의 단면적이 같다면, 전체 모양이 달라도 체적은 같다.</p></header>
+<section><h2>동전 20개를 서로 다른 모양으로 쌓아 보자</h2>
+<div class="control"><label for="shift">동전을 옆으로 밀기</label><output id="shiftValue" for="shift">70%</output></div>
+<input id="shift" type="range" min="0" max="100" step="1" value="70"><div class="ticks"><span>수직</span><span>비스듬히</span></div>
+<div class="control" style="margin-top:10px"><label for="layer">비교할 층</label><output id="layerValue" for="layer">10 / 20층</output></div>
+<input id="layer" type="range" min="1" max="20" step="1" value="10"><div class="ticks"><span>바닥</span><span>꼭대기</span></div>
+<div class="buttons"><button id="straight">수직</button><button id="slanted">최대 기울기</button><button class="primary" id="play" aria-pressed="false">자동 이동</button><button id="reset">초기화</button></div>
+<svg viewBox="0 0 720 340" role="img" aria-label="똑바로 쌓은 동전 20개와 옆으로 밀어 쌓은 동전 20개, 같은 높이의 동전 강조">
+<g id="guide"></g><g id="leftStack"></g><g id="rightStack"></g><g id="cutLabel"></g>
+</svg>
+<div class="legend"><div>똑바로 쌓은 동전</div><div>비스듬히 쌓은 동전</div></div>
+<p class="note">오른쪽 동전의 위치만 변했어. 동전의 개수, 크기, 두께는 어느 것도 변하지 않았지. 그래서 부피는 똑같아.</p>
+<div class="metrics"><div class="metric"><small>왼쪽</small><strong>20개</strong><small>총 높이 20 mm</small></div><div class="metric"><small>오른쪽</small><strong>20개</strong><small>총 높이 20 mm</small></div></div>
+</section>
+<section><h2>같은 높이의 동전 한 장을 비교하기</h2>
+<svg viewBox="0 0 720 200" role="img" aria-label="반지름 1cm인 두 원형 단면의 넓이가 같다">
+<circle cx="180" cy="94" r="74" fill="#e5c47c" stroke="#9c7636" stroke-width="2"/>
+<circle cx="540" cy="94" r="74" fill="#e5c47c" stroke="#9c7636" stroke-width="2"/>
+<g font-size="20" fill="#312b20" text-anchor="middle"><text x="180" y="100">π cm²</text><text x="540" y="100">π cm²</text></g><text x="360" y="105" font-size="34" fill="#637286" text-anchor="middle">=</text>
+<g font-size="15" fill="#637286" text-anchor="middle"><text x="180" y="193">왼쪽 단면</text><text x="540" y="193">오른쪽 단면</text></g>
+</svg>
+<p>동전 반지름을 1cm, 두께를 1mm(0.1cm)로 가정했어. 한 장의 면적은 π cm², 한 장의 체적은 0.1π cm³야.</p>
+<div class="bars"><div><div class="bar"></div><p class="eq">20 × 0.1π = 2π cm³</p></div><div><div class="bar"></div><p class="eq">20 × 0.1π = 2π cm³</p></div></div>
+<p class="muted">양쪽 체적 모두 약 6.28cm³. 옆으로 이동해도 변하지 않아. 그림은 동전 두께를 잘 보이도록 확대해 표현했어.</p>
+</section>
+<section><h2>단면의 모양이 달라도 면적만 같다면?</h2>
+<svg viewBox="0 0 720 230" role="img" aria-label="동일한 면적 100제곱센티미터인 원형 판과 정사각형 판">
+<circle cx="180" cy="105" r="90" fill="#c5e0f4" stroke="#367eb8" stroke-width="2"/>
+<rect x="460.24" y="25.24" width="159.52" height="159.52" fill="#f2dba7" stroke="#b48a3c" stroke-width="2"/>
+<g font-size="20" fill="#182738" text-anchor="middle"><text x="180" y="111">100 cm²</text><text x="540" y="111">100 cm²</text><text x="360" y="113" font-size="36">=</text></g>
+<g font-size="16" fill="#637286" text-anchor="middle"><text x="180" y="222">원형 판</text><text x="540" y="222">정사각형 판</text></g></svg>
+<p>각 판의 면적은 100cm²이고 두께가 1cm라면 둘 다 체적이 100cm³야. 원형인지 사각형인지는 체적 비교에 중요하지 않아.</p>
+<p class="eq">같은 면적 × 같은 두께 = 같은 체적</p>
+</section>
+<section><h2>원기둥과 구에 적용</h2>
+<p>동전처럼 아주 얇게 잘라낸 층들이 모두 같은 면적이라면, 이 층들을 다시 쌓았을 때 전체 체적도 같아.</p>
+<p class="note"><b>카발리에리의 원리:</b> 동일한 높이 범위의 모든 수평 단면적이 각각 서로 같은 두 입체는 체적도 같다.</p>
+<p>원기둥에서 원뿔 2개를 제거한 고리 모양의 단면과 구의 원형 단면은 모든 높이에서 면적이 같다. 따라서 두 입체의 체적도 같아.</p>
+<p><a href="02_sphere_volume.html">구의 체적 시뮬레이션에서 확인하기 →</a></p>
+</section>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+const ns='http://www.w3.org/2000/svg';
+function node(tag,attrs,text){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text)e.textContent=text;return e;}
+let playing=false,frame=0,last=0,pos=70,dir=1;
+function coin(cx,cy,selected){
+const g=node('g',{}),rx=88,ry=20,depth=11;
+const outline=selected?'#b04c38':'#987138';
+g.append(node('path',{d:'M'+(cx-rx)+' '+cy+' v'+depth+' a'+rx+' '+ry+' 0 0 0 '+(2*rx)+' 0 v-'+depth+' Z',fill:selected?'#c96444':'#bf934d',stroke:outline,'stroke-width':selected?2:1.2}));
+g.append(node('ellipse',{cx,cy,rx,ry,fill:selected?'#f6a77b':'#e6c57c',stroke:outline,'stroke-width':selected?2:1.2}));
+return g;
+}
+function draw(){
+const sh=Number($('shift').value),layer=Number($('layer').value),cutY=282-(layer-1)*12+5;
+$('shiftValue').textContent=sh+'%';$('layerValue').textContent=layer+' / 20층';
+$('guide').replaceChildren(node('line',{x1:18,x2:702,y1:cutY,y2:cutY,stroke:'#b04c38','stroke-width':1.5,'stroke-dasharray':'7 5'}));
+const left=document.createDocumentFragment(),right=document.createDocumentFragment();
+for(let i=0;i<20;i++){const cy=282-i*12,offset=(i/19-.5)*165*sh/100;left.append(coin(180,cy,i===layer-1));right.append(coin(540+offset,cy,i===layer-1));}
+$('leftStack').replaceChildren(left);$('rightStack').replaceChildren(right);
+$('cutLabel').replaceChildren(node('rect',{x:328,y:cutY-13,width:64,height:26,rx:5,fill:'white',stroke:'#b04c38'}),node('text',{x:360,y:cutY+5,'font-size':14,'text-anchor':'middle',fill:'#9c4130'},layer+'층'));
+}
+function pause(){playing=false;cancelAnimationFrame(frame);$('play').textContent='자동 이동';$('play').setAttribute('aria-pressed','false');}
+function animate(t){if(!playing)return;if(!last)last=t;pos+=dir*Math.min(t-last,50)*.035;last=t;if(pos>=100){pos=100;dir=-1;}if(pos<=0){pos=0;dir=1;}$('shift').value=Math.round(pos);draw();frame=requestAnimationFrame(animate);}
+$('play').onclick=()=>{if(playing){pause();return;}playing=true;pos=Number($('shift').value);last=0;$('play').textContent='일시 정지';$('play').setAttribute('aria-pressed','true');frame=requestAnimationFrame(animate);};
+$('shift').oninput=()=>{pause();draw();};$('layer').oninput=draw;
+$('straight').onclick=()=>{pause();$('shift').value=0;draw();};
+$('slanted').onclick=()=>{pause();$('shift').value=100;draw();};
+$('reset').onclick=()=>{pause();$('shift').value=70;$('layer').value=10;draw();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});draw();
+</script></body></html>

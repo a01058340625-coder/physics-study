@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>구의 체적 — 카발리에리의 원리</title>
+<style>
+:root{color-scheme:light;--ink:#182738;--muted:#637286;--line:#dce4ed;--blue:#367eb8;--red:#c65b59;--gold:#b78625}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;line-height:1.6}
+main{max-width:960px;margin:auto;padding:24px 14px 48px}h1{font-size:clamp(24px,4vw,35px);line-height:1.25;margin:0 0 8px}h2{font-size:19px;line-height:1.4;margin:0 0 12px}p{margin:8px 0}header{margin-bottom:18px}.muted{color:var(--muted)}section{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(13px,3vw,24px);margin:14px 0}label{font-weight:700}.control{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.control output{font-size:22px;font-weight:750;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:var(--blue);height:28px;cursor:pointer;margin:8px 0}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}button{padding:8px 12px;border:1px solid #bacbd9;border-radius:8px;color:var(--ink);background:#f6f9fc;font:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #80b2e3;outline-offset:3px}button.primary{background:#225d91;color:#fff;border-color:#225d91}svg{width:100%;height:auto;display:block;overflow:visible}.legend{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;text-align:center;font-size:clamp(11px,2.7vw,16px);font-weight:700}.legend small{display:block;font-weight:400;color:var(--muted)}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}.metric{background:#f4f7fa;border-radius:9px;padding:12px 8px;text-align:center}.metric small{display:block;font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:clamp(13px,3vw,22px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.eq{padding:12px;background:#f4f8fc;text-align:center;font-size:clamp(15px,3vw,22px);font-weight:700;border-radius:9px;font-variant-numeric:tabular-nums}.bar{height:18px;display:flex;border-radius:5px;overflow:hidden;background:#dceaf5}.bar span{display:block;height:100%;transition:width .12s}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.blue{color:var(--blue)}.red{color:var(--red)}.gold{color:var(--gold)}.hint{border-left:4px solid #367eb8;padding-left:12px}@media(max-width:540px){.two{grid-template-columns:1fr}.metric{padding:9px 4px}.metric small{font-size:11px}}
+</style>
+</head>
+<body><main>
+<header><h1>구의 체적은 왜 4/3 × πr³일까?</h1><p class="muted">원기둥에서 원뿔 2개를 빼면 구와 체적이 같아지는 이유를 수평 단면으로 확인해 보자.</p></header>
+<section>
+<div class="control"><label for="radius">반지름 r (cm)</label><output id="radiusValue" for="radius">10 cm</output></div>
+<input id="radius" type="range" min="2" max="20" step="1" value="10">
+<div class="control"><label for="height">수평 절단 위치 h (구의 중심 기준)</label><output id="heightValue" for="height">6.0 cm</output></div>
+<input id="height" type="range" min="-100" max="100" step="1" value="60">
+<div class="ticks"><span>바닥 −r</span><span>중앙 0</span><span>꼭대기 +r</span></div>
+<div class="buttons"><button id="bottom">바닥</button><button id="middle">중앙</button><button id="top">꼭대기</button><button id="play" class="primary" aria-pressed="false">자동 절단</button><button id="reset">초기화</button></div>
+<svg viewBox="0 0 750 278" role="img" aria-label="원기둥, 원뿔 두 개, 구를 같은 높이에서 자른 단면">
+<defs><radialGradient id="sphereFill" cx="32%" cy="25%" r="90%"><stop stop-color="#fff7df"/><stop offset="1" stop-color="#e5bd68" stop-opacity=".25"/></radialGradient></defs>
+<g stroke-width="1.7">
+<path d="M36 54 V246 A85 22 0 0 0 206 246 V54Z" fill="#dcecf8" fill-opacity=".7" stroke="#367eb8"/>
+<ellipse cx="121" cy="54" rx="85" ry="22" fill="#c9e2f5" stroke="#367eb8"/>
+<ellipse cx="121" cy="246" rx="85" ry="22" fill="none" stroke="#367eb8" stroke-dasharray="5 5" opacity=".5"/>
+<path d="M290 54 L375 150 L460 54 Z M290 246 L375 150 L460 246 Z" fill="#f8dfdd" stroke="#c65b59"/>
+<ellipse cx="375" cy="54" rx="85" ry="22" fill="#f4cecb" stroke="#c65b59"/>
+<ellipse cx="375" cy="246" rx="85" ry="22" fill="#f4cecb" stroke="#c65b59"/>
+<ellipse cx="629" cy="150" rx="85" ry="96" fill="url(#sphereFill)" stroke="#b78625"/>
+</g>
+<line id="cutline" x1="12" x2="738" stroke="#526273" stroke-width="1.5" stroke-dasharray="7 6"/>
+<ellipse id="cutCylinder" cx="121" rx="85" ry="22" fill="#65a4d5" fill-opacity=".85" stroke="#286a9c" stroke-width="2"/>
+<ellipse id="cutCone" cx="375" fill="#d96d68" fill-opacity=".86" stroke="#a64b49" stroke-width="2"/>
+<ellipse id="cutSphere" cx="629" fill="#e9b94e" fill-opacity=".9" stroke="#ac7c25" stroke-width="2"/>
+</svg>
+<div class="legend"><div class="blue">원기둥<small>전체 단면</small></div><div class="red">원뿔 2개<small>제거할 단면</small></div><div class="gold">구<small>비교할 단면</small></div></div>
+<p class="muted" style="font-size:12px">같은 높이를 비교하기 위한 입체 투영 모식도야. 세로 비율은 시각화에 맞춰 조정했어.</p>
+</section>
+<section><h2>단면을 위에서 바라보기</h2>
+<svg viewBox="0 0 750 220" role="img" aria-label="원기둥의 원형 단면에서 원뿔의 원형 단면을 제거한 고리와 구의 원형 단면 비교">
+<circle cx="121" cy="104" r="85" fill="#65a4d5" stroke="#286a9c" stroke-width="2"/>
+<circle id="removeDisk" cx="121" cy="104" fill="#d96d68" stroke="#a64b49" stroke-width="2"/>
+<circle cx="375" cy="104" r="85" fill="#65a4d5" stroke="#286a9c" stroke-width="2"/>
+<circle id="hole" cx="375" cy="104" fill="white" stroke="#286a9c" stroke-width="1.5"/>
+<circle id="sphereDisk" cx="629" cy="104" fill="#e9b94e" stroke="#ac7c25" stroke-width="2"/>
+<text x="251" y="113" font-size="30" text-anchor="middle" fill="#637286">→</text>
+<text x="501" y="113" font-size="30" text-anchor="middle" fill="#637286">=</text>
+</svg>
+<div class="legend"><div>원기둥 − 원뿔</div><div class="blue">남은 고리</div><div class="gold">구의 단면</div></div>
+<div class="numbers"><div class="metric"><small>원기둥 면적</small><strong id="cArea" class="blue"></strong><small>cm²</small></div><div class="metric"><small>제거한 면적</small><strong id="coneArea" class="red"></strong><small>cm²</small></div><div class="metric"><small>고리 = 구의 면적</small><strong id="sArea" class="gold"></strong><small>cm²</small></div></div>
+<p class="muted">원기둥 단면 전체에서 빨간 영역을 빼면 남는 파란 고리의 면적과 노란 원의 면적이 같다.</p>
+<div class="bar" aria-hidden="true"><span id="remainBar" style="background:#65a4d5"></span><span id="removeBar" style="background:#d96d68"></span></div>
+<p class="eq" id="areaEq"></p>
+</section>
+<section><h2>왜 단면적이 항상 같을까?</h2><div class="two">
+<svg viewBox="0 0 280 240" role="img" aria-label="구 중앙을 지나는 단면에서 피타고라스 정리를 나타낸 직각삼각형">
+<circle cx="140" cy="120" r="100" fill="#fff8e6" stroke="#b78625" stroke-width="2"/>
+<path d="M40 120 H240 M140 20 V220" stroke="#aeb8c3" stroke-dasharray="4 4"/>
+<path id="triangle" fill="#c7e0f3" fill-opacity=".7"/>
+<line id="triH" x1="140" y1="120" x2="140" stroke="#c65b59" stroke-width="3"/>
+<line id="triA" x1="140" stroke="#b78625" stroke-width="3"/>
+<line id="triR" x1="140" y1="120" stroke="#367eb8" stroke-width="3"/>
+<circle cx="140" cy="120" r="3" fill="#182738"/>
+</svg><div><p><b class="red">h</b> : 중심에서 절단면까지의 거리</p><p><b class="gold">a</b> : 구의 단면 반지름</p><p><b class="blue">r</b> : 구의 반지름</p><p class="eq">h² + a² = r²</p><p>따라서 a² = r² − h².<br>원뿔의 단면 반지름은 |h|이므로 구의 단면적은 πr² − πh²와 같다.</p></div></div>
+<p id="triangleValues" class="muted"></p>
+</section>
+<section><h2>체적으로 연결하기</h2><p class="hint"><b>카발리에리의 원리:</b> 같은 높이에서 잘라낸 단면적이 모든 높이에서 같다면 두 입체의 전체 체적도 같다.</p>
+<div class="bar" style="height:36px;margin:16px 0"><span style="width:33.333333%;background:#d96d68"></span><span style="width:66.666667%;background:#e9b94e"></span></div>
+<div class="control"><b class="red">원뿔 2개 · 1/3</b><b class="gold">구 · 2/3</b></div>
+<p>원기둥의 높이 = 2r, 원뿔 각각의 높이 = r</p><p>원기둥: 2πr³ = <b id="vCylinder"></b> cm³<br>원뿔 2개: 2/3 × πr³ = <b id="vCones"></b> cm³<br>구: 4/3 × πr³ = <b id="vSphere"></b> cm³</p>
+<p class="eq">2πr³ − 2/3 × πr³ = 4/3 × πr³</p>
+<p class="muted">여기서는 원뿔의 체적 공식(밑면적 × 높이 ÷ 3)을 이미 알고 있다고 가정했어.</p></section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:2,minimumFractionDigits:2});
+let playing=false,frame=0,last=0,direction=1,position=60;
+function attr(id,values){for(const [k,v] of Object.entries(values))$(id).setAttribute(k,v);}
+function disk(id,rx,ry){attr(id,{rx,ry,visibility:rx<.001?'hidden':'visible'});}
+function circle(id,r){attr(id,{r,visibility:r<.001?'hidden':'visible'});}
+function draw(){
+const r=Number($('radius').value),u=Number($('height').value)/100,h=r*u,a=r*Math.sqrt(Math.max(0,1-u*u)),q=Math.abs(u),s=a/r,y=150-96*u;
+$('radiusValue').textContent=r+' cm';$('heightValue').textContent=(h===0?'0.0':h.toFixed(1))+' cm';
+attr('cutline',{y1:y,y2:y});attr('cutCylinder',{cy:y});attr('cutCone',{cy:y});attr('cutSphere',{cy:y});
+disk('cutCone',85*q,22*q);disk('cutSphere',85*s,22*s);
+circle('removeDisk',85*q);circle('hole',85*q);circle('sphereDisk',85*s);
+const c=Math.PI*r*r,k=Math.PI*h*h,g=Math.PI*a*a;
+$('cArea').textContent=fmt(c);$('coneArea').textContent=fmt(k);$('sArea').textContent=fmt(g);
+$('areaEq').textContent=fmt(c)+' − '+fmt(k)+' = '+fmt(g)+' cm²';
+$('remainBar').style.width=(100*(1-q*q))+'%';$('removeBar').style.width=(100*q*q)+'%';
+const ty=120-100*u,tx=140+100*s;
+attr('triangle',{d:'M140 120 L140 '+ty+' L'+tx+' '+ty+' Z'});
+attr('triH',{y2:ty});attr('triA',{y1:ty,y2:ty,x2:tx});attr('triR',{x2:tx,y2:ty});
+$('triangleValues').textContent='|h| = '+fmt(Math.abs(h))+' cm · a = '+fmt(a)+' cm · r = '+fmt(r)+' cm';
+$('vCylinder').textContent=fmt(2*Math.PI*r**3);$('vCones').textContent=fmt(2/3*Math.PI*r**3);$('vSphere').textContent=fmt(4/3*Math.PI*r**3);
+}
+function pause(){playing=false;cancelAnimationFrame(frame);$('play').textContent='자동 절단';$('play').setAttribute('aria-pressed','false');}
+function animate(t){if(!playing)return;if(!last)last=t;position+=direction*Math.min(t-last,50)*.045;last=t;if(position>=100){position=100;direction=-1;}if(position<=-100){position=-100;direction=1;}$('height').value=Math.round(position);draw();frame=requestAnimationFrame(animate);}
+$('play').onclick=()=>{if(playing){pause();return;}playing=true;position=Number($('height').value);last=0;$('play').textContent='일시 정지';$('play').setAttribute('aria-pressed','true');frame=requestAnimationFrame(animate);};
+$('radius').oninput=draw;$('height').oninput=()=>{pause();draw();};
+for(const [id,v] of [['bottom',-100],['middle',0],['top',100]])$(id).onclick=()=>{pause();$('height').value=v;draw();};
+$('reset').onclick=()=>{pause();$('radius').value=10;$('height').value=60;draw();};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});draw();
+</script></body></html>
